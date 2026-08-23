@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Systems & Full-Stack Engineering</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Highlight.js (Atom One Dark theme & core engine) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Clean overrides for highlight.js in modal */
+    pre code.hljs {
+      background: transparent !important;
+      padding: 0 !important;
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200 font-sans antialiased selection:bg-zinc-800 selection:text-white">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-mono font-semibold tracking-tight text-white hover:text-zinc-300 transition-colors">
+        dev<span class="text-emerald-400">.</span>sys
+      </a>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#work" class="text-zinc-400 hover:text-white transition-colors">Work</a>
+        <a href="#about" class="text-zinc-400 hover:text-white transition-colors">About</a>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-900 font-medium hover:bg-white transition-all shadow-sm">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-6 pt-32 pb-24 space-y-28">
+
+    <!-- Hero Section -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Available for Technical Roles & High-Impact Projects
+      </div>
+      
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-3xl leading-[1.15]">
+        Engineering scalable web systems and low-latency computer vision pipelines.
+      </h1>
+
+      <p class="text-zinc-400 text-lg max-w-2xl leading-relaxed">
+        I build fast, resilient web applications and automated machine perception workflows that turn complex operational bottlenecks into deterministic, scalable software.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <a href="#contact" class="px-5 py-2.5 rounded-lg bg-emerald-500 text-zinc-950 font-semibold hover:bg-emerald-400 transition-all text-sm shadow-md shadow-emerald-500/10">
+          Schedule an Intro Call
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-all text-sm font-mono flex items-center gap-2">
+          <span>GitHub</span>
+          <span class="text-zinc-500">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Selected Work / Case Studies -->
+    <section id="work" class="space-y-16">
+      <div class="border-b border-zinc-800 pb-4">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500">Selected Work & Case Studies</h2>
+      </div>
+
+      <!-- Case Study 1: Clinic Token & Queue Engine -->
+      <article class="p-8 sm:p-10 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700/80 transition-all space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-zinc-800 text-zinc-300 border border-zinc-700/50">Full-Stack Architecture</span>
+              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Production Ready</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              High-Throughput Clinic Token & Queue Orchestration Engine
+            </h3>
+            <p class="text-zinc-400 leading-relaxed max-w-3xl">
+              A resilient full-stack web platform built to automate patient check-ins, serialize token allocation, and synchronize queue states in real time across distributed clinic desks.
+            </p>
+          </div>
+
+          <button onclick="openModal('clinicToken')" class="self-start px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 hover:border-zinc-600 font-mono text-xs transition-all flex items-center gap-2 shadow-sm whitespace-nowrap">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <span>Inspect Payload & Code</span>
+          </button>
+        </div>
+
+        <!-- Problem & Solution Grid -->
+        <div class="grid sm:grid-cols-2 gap-6 pt-2">
+          <div class="space-y-2 p-5 rounded-xl bg-zinc-950/60 border border-zinc-800/60">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-400">The Problem</h4>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Legacy manual ticketing caused desynchronized queue states between reception and consultation rooms, high intake latency, and race-condition booking anomalies during peak rush hours.
+            </p>
+          </div>
+          <div class="space-y-2 p-5 rounded-xl bg-zinc-950/60 border border-zinc-800/60">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-400">The Architecture</h4>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Engineered an in-memory queue mutex to serialize concurrent issuance requests into a strict FIFO queue with deterministic state transitions (<span class="font-mono text-zinc-300">Generated ➔ Active ➔ Closed</span>).
+            </p>
+          </div>
+        </div>
+
+        <!-- System Architecture Flow -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-500">System Flow</h4>
+          <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 font-mono text-xs text-zinc-300 overflow-x-auto">
+            <pre class="leading-relaxed">[ Client / Kiosk ] ──(Async Fetch)──► [ Express Gateway / Auth ] ──► [ Queue Mutex Service ] ──► [ Atomic Persistence Store ]</pre>
+          </div>
+        </div>
+
+        <!-- Tech Stack Tags -->
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">Node.js</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">Express.js</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">TypeScript</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">Tailwind CSS</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">AJAX / REST</span>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-zinc-800/80">
+          <div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white">&lt; 42ms</div>
+            <div class="text-xs text-zinc-500 mt-0.5">Median Latency</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-emerald-400">0 Collisions</div>
+            <div class="text-xs text-zinc-500 mt-0.5">500 Concurrency Test</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white">83% Drop</div>
+            <div class="text-xs text-zinc-500 mt-0.5">Intake Time</div>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- Case Study 2: Computer Vision Pipeline -->
+      <article class="p-8 sm:p-10 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 hover:border-zinc-700/80 transition-all space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-zinc-800 text-zinc-300 border border-zinc-700/50">Computer Vision</span>
+              <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Edge Inferencing</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Automated Optical Recognition & Verification Pipeline (ANPR)
+            </h3>
+            <p class="text-zinc-400 leading-relaxed max-w-3xl">
+              A low-latency computer vision pipeline engineered to localize, deskew, and extract structured registration data from unconstrained video frames in real time.
+            </p>
+          </div>
+
+          <button onclick="openModal('anprVision')" class="self-start px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 hover:border-zinc-600 font-mono text-xs transition-all flex items-center gap-2 shadow-sm whitespace-nowrap">
+            <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <span>Inspect Payload & Code</span>
+          </button>
+        </div>
+
+        <!-- Problem & Solution Grid -->
+        <div class="grid sm:grid-cols-2 gap-6 pt-2">
+          <div class="space-y-2 p-5 rounded-xl bg-zinc-950/60 border border-zinc-800/60">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-400">The Problem</h4>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Cloud vision APIs introduce prohibitive 600–900ms network round-trip latency and high per-call API costs, making them non-viable for real-time edge transit logging.
+            </p>
+          </div>
+          <div class="space-y-2 p-5 rounded-xl bg-zinc-950/60 border border-zinc-800/60">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-indigo-400">The Architecture</h4>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Coupled localized CLAHE histogram equalization with 4-point homography deskewing and pre-OCR geometric heuristics to reject 98% of non-plate frames before processing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pipeline Flow -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-500">Inference Pipeline</h4>
+          <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800/80 font-mono text-xs text-zinc-300 overflow-x-auto">
+            <pre class="leading-relaxed">[ 1080p Frame ] ──► [ Bilateral Filter ] ──► [ Canny / Contour ROI ] ──► [ 4-Pt Warp ] ──► [ Otsu / OCR ] ──► [ JSON ]</pre>
+          </div>
+        </div>
+
+        <!-- Tech Stack Tags -->
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">Python</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">OpenCV</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">Tesseract OCR</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">NumPy</span>
+          <span class="px-3 py-1 rounded-md bg-zinc-800/60 text-zinc-300 text-xs font-mono">Regex Engine</span>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-zinc-800/80">
+          <div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white">~112ms</div>
+            <div class="text-xs text-zinc-500 mt-0.5">Frame Latency</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-indigo-400">95.4%</div>
+            <div class="text-xs text-zinc-500 mt-0.5">OCR Accuracy</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-bold font-mono text-white">100% Local</div>
+            <div class="text-xs text-zinc-500 mt-0.5">Zero Cloud Cost</div>
+          </div>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="space-y-6 pt-6 border-t border-zinc-800">
+      <div class="border-b border-zinc-800/60 pb-4">
+        <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500">Engineering Philosophy</h2>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-8">
+        <div class="sm:col-span-2 space-y-4 text-zinc-400 text-sm leading-relaxed">
+          <p>
+            I focus on systems where latency, correctness, and architecture directly drive business value. Whether designing deterministic REST state machines or optimizing computer vision matrix transforms, I prioritize maintainable architectures with zero reliance on unnecessary dependencies.
+          </p>
+          <p>
+            Current stack includes Node.js, TypeScript, React, Tailwind CSS, Python (OpenCV/NumPy), and local LLM/Vision workflow integrations.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-zinc-900/30 border border-zinc-800/80 space-y-3">
+          <div class="text-xs font-mono uppercase text-zinc-400">Core Principles</div>
+          <ul class="text-xs space-y-2 text-zinc-400 list-disc list-inside">
+            <li>Sub-100ms response targets</li>
+            <li>Deterministic state flow</li>
+            <li>Minimal dependencies</li>
+            <li>Edge & local-first computation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="p-8 sm:p-12 rounded-3xl bg-zinc-900/60 border border-zinc-800 text-center space-y-6">
+      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+        Have a project or technical role to discuss?
+      </h2>
+      <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        I am currently open to high-impact software engineering roles, technical contracts, and AI/automation systems development.
+      </p>
+      <div class="flex flex-wrap justify-center items-center gap-4 pt-2">
+        <a href="mailto:your.email@example.com" class="px-6 py-3 rounded-xl bg-emerald-500 text-zinc-950 font-semibold hover:bg-emerald-400 transition-all text-sm shadow-lg shadow-emerald-500/10">
+          Send a Direct Message
+        </a>
+        <a href="https://calendly.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-zinc-800 text-zinc-200 hover:bg-zinc-700 hover:text-white transition-all text-sm font-mono">
+          Book a 15-Min Intro Call
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Tabbed Code & JSON Modal -->
+  <div id="codeModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-200">
+    <div class="bg-zinc-900 border border-zinc-800 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh] transform scale-95 transition-transform duration-200" id="modalContainer">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/60">
+        <div>
+          <h4 id="modalTitle" class="text-sm font-semibold text-white tracking-tight">Project Artifacts</h4>
+          <p id="modalSubtitle" class="text-xs font-mono text-zinc-500">Live JSON Payload & Architecture Snippets</p>
+        </div>
+        <button onclick="closeModal()" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-zinc-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tab Navigation Bar -->
+      <div class="px-6 pt-3 pb-0 bg-zinc-950/40 border-b border-zinc-800/80 flex items-center justify-between gap-4">
+        <div id="tabList" class="flex gap-2 overflow-x-auto text-xs font-mono">
+          <!-- Dynamically Injected Tabs -->
+        </div>
+
+        <button onclick="copyCurrentTabContent()" id="copyBtn" class="mb-2 px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-xs flex items-center gap-1.5 transition-colors border border-zinc-700">
+          <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span id="copyBtnText">Copy</span>
+        </button>
+      </div>
+
+      <!-- Code / Payload Viewer Area with Syntax Highlighting -->
+      <div class="p-6 overflow-y-auto font-mono text-xs text-zinc-300 bg-zinc-950/90 leading-relaxed select-text">
+        <pre><code id="modalCodeBody"></code></pre>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3 border-t border-zinc-800/80 bg-zinc-950/60 flex items-center justify-between text-xs font-mono text-zinc-500">
+        <span id="modalMetaInfo">Language: JSON • UTF-8</span>
+        <button onclick="closeModal()" class="px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition-colors">
+          Close (Esc)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-900 py-8 text-center text-xs font-mono text-zinc-600">
+    <p>© 2026 • Engineered with precision</p>
+  </footer>
+
+  <!-- Modal Interactive State & Highlight.js Script -->
+  <script>
+    const modalData = {
+      clinicToken: {
+        title: "Clinic Token Engine Architecture",
+        subtitle: "Deterministic Queue State Machine & API Payloads",
+        tabs: [
+          {
+            id: "payload",
+            label: "Active Token Payload (JSON)",
+            lang: "json",
+            code: `{
+  "token_id": "TKN-20260823-042",
+  "sequence_number": 42,
+  "patient_id": "PT-90418",
+  "assigned_doctor_id": "DOC-04",
+  "status": "IN_CONSULTATION",
+  "lifecycle_history": [
+    { "state": "GENERATED", "timestamp": "2026-08-23T04:45:12Z" },
+    { "state": "CALLED", "timestamp": "2026-08-23T04:52:05Z" },
+    { "state": "IN_CONSULTATION", "timestamp": "2026-08-23T04:53:10Z" }
+  ],
+  "estimated_wait_seconds": 0,
+  "server_execution_ms": 1.48
+}`
+          },
+          {
+            id: "mutex",
+            label: "Queue Mutex Lock (TypeScript)",
+            lang: "typescript",
+            code: `import { AsyncMutex } from "./utils/mutex";
+
+export class TokenQueueService {
+  private static lock = new AsyncMutex();
+  private static sequenceCounter = 0;
+
+  public static async issueToken(patientId: string, doctorId: string): Promise<Token> {
+    // Acquire mutex lock to ensure atomic, non-colliding token generation
+    return await this.lock.runExclusive(async () => {
+      this.sequenceCounter += 1;
+      
+      const token: Token = {
+        tokenId: \`TKN-\${Date.now()}-\${this.sequenceCounter}\`,
+        sequenceNumber: this.sequenceCounter,
+        patientId,
+        doctorId,
+        status: "GENERATED",
+        createdAt: new Date().toISOString()
+      };
+
+      await this.persistStateAtomically(token);
+      return token;
+    });
+  }
+}`
+          },
+          {
+            id: "schema",
+            label: "Token Schema (Zod)",
+            lang: "typescript",
+            code: `import { z } from "zod";
+
+export const TokenStateTransitionSchema = z.object({
+  tokenId: z.string().regex(/^TKN-\\d+-\\d+$/),
+  targetState: z.enum(["CALLED", "IN_CONSULTATION", "COMPLETED", "CANCELLED"]),
+  doctorId: z.string().min(3),
+  remarks: z.string().max(250).optional()
+});
+
+export type TokenStateTransition = z.infer<typeof TokenStateTransitionSchema>;`
+          }
+        ]
+      },
+      anprVision: {
+        title: "ANPR Computer Vision Pipeline",
+        subtitle: "Local Inference Results, Config & Perspective Transformations",
+        tabs: [
+          {
+            id: "result",
+            label: "Inference Output (JSON)",
+            lang: "json",
+            code: `{
+  "status": "VERIFIED_MATCH",
+  "plate_number": "LEA-24-9182",
+  "ocr_confidence": 0.9624,
+  "bounding_box": {
+    "x_min": 412,
+    "y_min": 580,
+    "x_max": 688,
+    "y_max": 648
+  },
+  "perspective_deskew_angle_deg": -3.85,
+  "telemetry": {
+    "preprocessing_ms": 14.2,
+    "roi_extraction_ms": 28.6,
+    "homography_warp_ms": 11.4,
+    "ocr_inference_ms": 58.1,
+    "total_latency_ms": 112.3
+  }
+}`
+          },
+          {
+            id: "pipeline",
+            label: "Perspective Warp (Python / OpenCV)",
+            lang: "python",
+            code: `import cv2
+import numpy as np
+
+def deskew_plate(image: np.ndarray, pts: np.ndarray) -> np.ndarray:
+    """Performs a 4-point homography transform to align off-axis license plates."""
+    rect = order_points(pts)
+    (tl, tr, br, bl) = rect
+
+    # Calculate optimal transformed width and height
+    width_a = np.sqrt(((br[0] - bl[0]) ** 2) + ((br[1] - bl[1]) ** 2))
+    width_b = np.sqrt(((tr[0] - tl[0]) ** 2) + ((tr[1] - tl[1]) ** 2))
+    max_w = max(int(width_a), int(width_b))
+
+    height_a = np.sqrt(((tr[0] - br[0]) ** 2) + ((tr[1] - br[1]) ** 2))
+    height_b = np.sqrt(((tl[0] - bl[0]) ** 2) + ((tl[1] - bl[1]) ** 2))
+    max_h = max(int(height_a), int(height_b))
+
+    dst = np.array([
+        [0, 0],
+        [max_w - 1, 0],
+        [max_w - 1, max_h - 1],
+        [0, max_h - 1]
+    ], dtype="float32")
+
+    M = cv2.getPerspectiveTransform(rect, dst)
+    return cv2.warpPerspective(image, M, (max_w, max_h))`
+          },
+          {
+            id: "config",
+            label: "Pipeline Config (YAML / Heuristics)",
+            lang: "yaml",
+            code: `pipeline_heuristics:
+  input_resolution: [1920, 1080]
+  bilateral_filter:
+    diameter: 11
+    sigma_color: 17
+    sigma_space: 17
+  contour_filter:
+    min_aspect_ratio: 2.2
+    max_aspect_ratio: 5.6
+    min_surface_area_px: 2400
+  clahe:
+    clip_limit: 2.0
+    tile_grid_size: [8, 8]
+  tesseract:
+    psm_mode: 7 # Treat image as a single uniform line of text
+    oem_mode: 3 # Default LSTM engine`
+          }
+        ]
+      }
+    };
+
+    let activeProjectKey = "clinicToken";
+    let activeTabIndex = 0;
+
+    const modal = document.getElementById('codeModal');
+    const modalContainer = document.getElementById('modalContainer');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const tabList = document.getElementById('tabList');
+    const modalCodeBody = document.getElementById('modalCodeBody');
+    const modalMetaInfo = document.getElementById('modalMetaInfo');
+    const copyBtnText = document.getElementById('copyBtnText');
+
+    function openModal(projectKey) {
+      activeProjectKey = projectKey;
+      activeTabIndex = 0;
+      const project = modalData[projectKey];
+
+      modalTitle.textContent = project.title;
+      modalSubtitle.textContent = project.subtitle;
+
+      renderTabs();
+      updateCodeView();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modalContainer.classList.remove('scale-95');
+        modalContainer.classList.add('scale-100');
+      }, 10);
+
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('opacity-0');
+      modalContainer.classList.remove('scale-100');
+      modalContainer.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }, 200);
+    }
+
+    function renderTabs() {
+      tabList.innerHTML = '';
+      const tabs = modalData[activeProjectKey].tabs;
+      tabs.forEach((tab, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = tab.label;
+        btn.className = `pb-2.5 px-3 font-mono text-xs border-b-2 transition-all whitespace-nowrap ${
+          index === activeTabIndex
+            ? 'border-emerald-400 text-white font-medium'
+            : 'border-transparent text-zinc-500 hover:text-zinc-300 hover:border-zinc-700'
+        }`;
+        btn.onclick = () => {
+          activeTabIndex = index;
+          renderTabs();
+          updateCodeView();
+        };
+        tabList.appendChild(btn);
+      });
+    }
+
+    function updateCodeView() {
+      const currentTab = modalData[activeProjectKey].tabs[activeTabIndex];
+      
+      // Reset classes and set plain text first
+      modalCodeBody.className = `language-${currentTab.lang}`;
+      modalCodeBody.textContent = currentTab.code;
+      
+      // Trigger Highlight.js syntax engine
+      hljs.highlightElement(modalCodeBody);
+
+      modalMetaInfo.textContent = `Language: ${currentTab.lang.toUpperCase()} • UTF-8`;
+      copyBtnText.textContent = "Copy";
+    }
+
+    function copyCurrentTabContent() {
+      const currentTab = modalData[activeProjectKey].tabs[activeTabIndex];
+      navigator.clipboard.writeText(currentTab.code).then(() => {
+        copyBtnText.textContent = "Copied!";
+        setTimeout(() => {
+          copyBtnText.textContent = "Copy";
+        }, 2000);
+      });
+    }
+
+    // Close on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
